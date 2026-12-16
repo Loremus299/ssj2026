@@ -2,24 +2,33 @@ pico-8 cartridge // http://www.pico-8.com
 version 43
 __lua__
 levels = {
-	{ name = "Baby Steps", music = split("
-		0,0,0,0,
-		0,0,0,0,
-		1,1,2,1,
-		1,2,3,3,
-		4,4,3,3,
-		1,1,2,2,
-		2,2,1,1,
-		1,1,3,3,
-		4,4,1,1,
-		1,2,2,2,
-		2,4,4,2,
-		0,2,0,2
-	"), 
+	{ name = "Baby Steps", music = split("0,0,0,0,0,0,0,0,1,1,2,1,1,2,3,3,4,4,3,3,1,1,2,2,2,2,1,1,1,1,3,3,4,4,1,1,1,2,2,2,2,4,4,2,0,2,0,2"), 
 	bgm = 0, 
 	score=0 
 	}
 }
+-->8
+function updateBeat(level, step)
+	wait -= 1
+	if wait == 0 then
+		step += 1 
+		local index = step % #level.music + 1
+		sfx(level.music[index] - 1, 2)
+		wait = 32
+	end
+	return step
+end
+-->8
+function _init()
+	step = 0
+	level = levels[1]
+	wait = 32
+	sfx(level.bgm + 4)
+end
+
+function _update()
+	step = updateBeat(level, step)
+end
 __gfx__
 0000000000888800009999000033330000cccc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 000000000888888009999990033333300cccccc00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
