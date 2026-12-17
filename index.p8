@@ -69,6 +69,8 @@ scenes.game = {
 			pickedCard += 1
 		end
 
+		pickedCard = mid(1, pickedCard, #deck)
+
 		if btnp(2) then
 			pickedPattern -= 1
 		end
@@ -96,6 +98,22 @@ scenes.game = {
 				for j = 1, #patternCards do
 					if deck[i].value == patternCards[j] then
 						spr(deck[i].value * 2 - 1, location.x + (j * 16) - 16, location.y + 8, 2, 2)
+					end
+				end
+			end
+			if deck[i].pattern <= 6 and deck[i].pattern > 4 then
+				local location = patternLocations[deck[i].pattern]
+				local patternDetails = patterns[deck[i].pattern]
+				local patternCards = split(patternDetails[1], "")
+				for j = 1, #patternCards do
+					if deck[i].value == patternCards[j] then
+						if j == 1 then
+							spr(deck[i].value * 2 - 1, location.x, location.y + 24, 2, 2)
+						elseif j == 5 then
+							spr(deck[i].value * 2 - 1, location.x + 32, location.y + 24, 2, 2)
+						else
+							spr(deck[i].value * 2 - 1, location.x + (j * 16) - 32, location.y + 8, 2, 2)
+						end
 					end
 				end
 			end
