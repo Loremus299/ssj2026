@@ -34,9 +34,9 @@ scenes.game = {
 	end,
 	update = function() end,
 	draw = function()
-		cls()
+		cls(3)
 		for i = 1, #deck do
-			print(deck[i], i * 16, 0)
+			spr(deck[i] * 2 - 1, i * 16, 0, 2, 2)
 		end
 	end
 }
