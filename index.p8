@@ -44,6 +44,12 @@ function addPattern(index, pattern)
 		return false
 	end
 
+	for i = 1, #deck do
+		if deck[i].pattern == pattern and deck[i].value == card.value then
+			deck[i].pattern = 0
+		end
+	end
+
 	card.pattern = pattern
 	return true
 end
