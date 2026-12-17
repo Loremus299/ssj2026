@@ -20,12 +20,12 @@ deck = {}
 function newDeck()
 	deck = {}
 	for i = 1, 5 do
-		add(deck, flr(rnd(7)) + 1)
+		add(deck, { value = flr(rnd(7)) + 1, pattern = 0 })
 	end
 end
 
 function removeCard(index)
-	deck[index] = flr(rnd(7) + 1)
+	deck[index] = { value = flr(rnd(7)) + 1, pattern = 0 }
 end
 
 scenes.game = {
@@ -36,7 +36,7 @@ scenes.game = {
 	draw = function()
 		cls(3)
 		for i = 1, #deck do
-			spr(deck[i] * 2 - 1, i * 16, 0, 2, 2)
+			spr(deck[i].value * 2 - 1, i * 16, 0, 2, 2)
 		end
 	end
 }
