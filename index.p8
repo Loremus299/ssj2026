@@ -15,8 +15,34 @@ patterns = {
 	{ "34567", "High climb", 4, 5 }
 }
 
+deck = {}
+
+function newDeck()
+	deck = {}
+	for i = 1, 5 do
+		add(deck, flr(rnd(7)) + 1)
+	end
+end
+
+function removeCard(index)
+	deck[index] = flr(rnd(7) + 1)
+end
+
+scenes.game = {
+	init = function()
+		newDeck()
+	end,
+	update = function() end,
+	draw = function()
+		cls()
+		for i = 1, #deck do
+			print(deck[i], i * 16, 0)
+		end
+	end
+}
+
 function _init()
-	scene = scenes.title
+	scene = scenes.game
 	scene.init()
 end
 
