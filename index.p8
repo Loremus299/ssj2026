@@ -19,6 +19,7 @@ patternLocations = {
 }
 
 deck = {}
+available = {}
 
 function newDeck()
 	deck = {}
@@ -32,7 +33,21 @@ function removeCard(index)
 end
 
 function addPattern(index, pattern)
-	deck[index].pattern = pattern
+	local card = deck[index]
+	local allowed = split(patterns[pattern][1], "")
+
+	if count(allowed, card.value) == 0 then
+		return false
+	end
+
+	for i = 1, #deck do
+		if deck[i].pattern == pattern and deck[i].value == card.value then
+			return false
+		end
+	end
+
+	card.pattern = pattern
+	return true
 end
 
 pickedCard = 1
@@ -43,7 +58,7 @@ scenes.game = {
 		newDeck()
 	end,
 	update = function()
-		local available = {}
+		available = {}
 
 		for i = 1, #deck do
 			if deck[i].pattern == 0 then
@@ -58,7 +73,7 @@ scenes.game = {
 			pickedCard += 1
 		end
 
-		pickedCard = available[mid(1, pickedCard, #available)]
+		pickedCard = mid(1, pickedCard or 1, #available)
 
 		if btnp(2) then
 			pickedPattern -= 1
@@ -68,6 +83,10 @@ scenes.game = {
 		end
 
 		pickedPattern = mid(1, pickedPattern, #patternLocations)
+
+		if btnp(4) then
+			addPattern(available[pickedCard], pickedPattern)
+		end
 	end,
 	draw = function()
 		map(0, 0)
@@ -77,7 +96,12 @@ scenes.game = {
 			end
 		end
 
-		spr(64, pickedCard * 16 + 8, 12, 2, 2)
+		if pickedCard and available[pickedCard] then
+			local index = available[pickedCard]
+			if deck[index].pattern == 0 then
+				spr(64, index * 16 + 8, 12, 2, 2)
+			end
+		end
 		spr(32, patternLocations[pickedPattern].x, patternLocations[pickedPattern].y)
 	end
 }
