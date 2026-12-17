@@ -37,7 +37,9 @@ scenes.game = {
 	draw = function()
 		map(0, 0)
 		for i = 1, #deck do
-			spr(deck[i].value * 2 - 1, i * 16, 0, 2, 2)
+			if deck[i].pattern == 0 then
+				spr(deck[i].value * 2 - 1, i * 16 + 8, 12, 2, 2)
+			end
 		end
 	end
 }
