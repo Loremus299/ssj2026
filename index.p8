@@ -66,6 +66,7 @@ pickedCard = 1
 pickedPattern = 1
 attackGiven = 0
 personalHeal = 0
+info = { {}, {}, {}, {}, {}, {} }
 
 scenes.game = {
 	init = function()
@@ -75,6 +76,7 @@ scenes.game = {
 		pickedPattern = 1
 		attackGiven = 0
 		personalHeal = 0
+		info = {}
 	end,
 	update = function()
 		if btnp(0) then
@@ -124,6 +126,7 @@ scenes.game = {
 						personalHeal += patterns[i][4]
 					end
 				end
+				info = patternCheck
 				scene = scenes.battle
 				scene.init()
 			end
@@ -193,6 +196,14 @@ scenes.battle = {
 	init = function()
 		played = false
 		cls()
+		print("")
+		for i = 1, #info do
+			if #info[i] == #patterns[i][1] then
+				print(patterns[i][2])
+				print("attack" .. patterns[i][3])
+				print("defense" .. patterns[i][4])
+			end
+		end
 	end,
 	update = function()
 		if btnp(4) and played == false then
