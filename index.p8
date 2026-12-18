@@ -65,6 +65,7 @@ end
 pickedCard = 1
 pickedPattern = 1
 totalDamage = 0
+receivedDamage = 0
 
 scenes.game = {
 	init = function()
@@ -73,6 +74,7 @@ scenes.game = {
 		pickedCard = 1
 		pickedPattern = 1
 		totalDamage = 0
+		receivedDamage = 0
 	end,
 	update = function()
 		if btnp(0) then
@@ -115,15 +117,15 @@ scenes.game = {
 					local count = patternCheck[i]
 					if i <= 4 and #count == 3 then
 						totalDamage += patterns[i][3]
-						health += patterns[i][4]
-						health = mid(0, health, 50)
+						receivedDamage += patterns[i][4]
 					end
 					if i > 4 and #count == 5 then
 						totalDamage += patterns[i][3]
-						health += patterns[i][4]
-						health = mid(0, health, 50)
+						receivedDamage += patterns[i][4]
 					end
 				end
+				scene = scenes.battle
+				scene.init()
 			end
 		)
 	end,
@@ -131,6 +133,11 @@ scenes.game = {
 		map(0, 0)
 		print(maxDraws, 9, 3, 9)
 		spr(48, 17, 2)
+		spr(47, 80, 2)
+		print(emeryHealth, 90, 3, 6)
+		spr(15, 100, 2)
+		print(health, 110, 3, 8)
+		print(maxDraws, 9, 3, 9)
 		for i = 1, #patterns do
 			local location = patternLocations[i]
 			local patternDetails = patterns[i]
@@ -182,6 +189,45 @@ scenes.game = {
 	end
 }
 
+played = false
+scenes.battle = {
+	init = function()
+		played = false
+		cls()
+	end,
+	update = function()
+		if btnp(4) and played == false then
+			cls()
+			local emoryAttack = flr(rnd(7) + 1)
+			local emoryHeal = 7 - emoryAttack
+
+			print(emeryHealth)
+			emeryHealth = mid(0, emeryHealth - totalDamage, 50)
+			print("-" .. totalDamage)
+			emeryHealth = mid(0, emeryHealth + emoryHeal, 50)
+			print("+" .. emoryHeal)
+			print(emeryHealth)
+
+			print("")
+			print(health)
+			health = mid(0, health - emoryAttack, 50)
+			print("-" .. emoryAttack)
+			health = mid(0, health + receivedDamage, 50)
+			print("+" .. receivedDamage)
+			print(health)
+
+			played = true
+		end
+
+		if btnp(5) then
+			scene = scenes.game
+			scene.init()
+		end
+	end,
+	draw = function()
+	end
+}
+
 function _init()
 	scene = scenes.game
 	scene.init()
@@ -212,14 +258,14 @@ __gfx__
 33333333006666666666650000666666666665000066666666666500006666666666650000666666666665000066666666666500006666666666650001610000
 33333333000055555555550000005555555555000000555555555500000055555555550000005555555555000000555555555500000055555555550050100000
 33333333000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055010000
-33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333300000000
-3333333333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33300000000
-3399993333b555555555b33333b555555555b33333b555555555b33333b555555555b33333b555555555b33333b555555555b33333b555555555b33300000000
-3399993333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53300000000
-3399993333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53300000000
-3399993333b5bbbbbbb5b53333b5bbb5bbb5b53333b5bbb5bbb5b53333b5b5bbb5b5b53333b5b5bbb5b5b53333b5b5bbb5b5b53333b5b5bbb5b5b53300000000
-3333333333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53300000000
-3333333333b5bbb5bbb5b53333b5bbbbbbb5b53333b5bbb5bbb5b53333b5bbbbbbb5b53333b5bbb5bbb5b53333b5b5bbb5b5b53333b5b5b5b5b5b53300000000
+33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333300666600
+3333333333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33333bbbbbbbbbbb33306666660
+3399993333b555555555b33333b555555555b33333b555555555b33333b555555555b33333b555555555b33333b555555555b33333b555555555b33366066066
+3399993333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53366666666
+3399993333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53366000066
+3399993333b5bbbbbbb5b53333b5bbb5bbb5b53333b5bbb5bbb5b53333b5b5bbb5b5b53333b5b5bbb5b5b53333b5b5bbb5b5b53333b5b5bbb5b5b53366666666
+3333333333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53366600666
+3333333333b5bbb5bbb5b53333b5bbbbbbb5b53333b5bbb5bbb5b53333b5bbbbbbb5b53333b5bbb5bbb5b53333b5b5bbb5b5b53333b5b5b5b5b5b53306600660
 0000000033b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53300000000
 0999999033b5bbbbbbb5b53333b5bbb5bbb5b53333b5bbb5bbb5b53333b5b5bbb5b5b53333b5b5bbb5b5b53333b5b5bbb5b5b53333b5b5bbb5b5b53300000000
 0900001033b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53333b5bbbbbbb5b53300000000
