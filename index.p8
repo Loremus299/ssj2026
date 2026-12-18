@@ -4,12 +4,12 @@ __lua__
 scenes = {}
 
 patterns = {
-	{ "136", "A minor", 2, 3 },
-	{ "246", "D minor", 3, 2 },
-	{ "257", "G major", 2, 2 },
-	{ "357", "E minor", 2, 2 },
-	{ "12345", "Scale", 4, 4 },
-	{ "34567", "High climb", 4, 5 }
+	{ "136", "A minor", 2, 2 },
+	{ "246", "D minor", 2, 3 },
+	{ "257", "G major", 3, 2 },
+	{ "357", "E minor", 1, 4 },
+	{ "12345", "Scale", 1, 6 },
+	{ "34567", "High climb", 7, 0 }
 }
 
 patternLocations = {
