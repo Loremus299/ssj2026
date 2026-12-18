@@ -2,6 +2,8 @@ pico-8 cartridge // http://www.pico-8.com
 version 43
 __lua__
 scenes = {}
+health = 50
+emeryHealth = 50
 
 patterns = {
 	{ "136", "A minor", 2, 2 },
@@ -62,11 +64,15 @@ end
 
 pickedCard = 1
 pickedPattern = 1
+totalDamage = 0
 
 scenes.game = {
 	init = function()
 		newDeck()
 		maxDraws = 4
+		pickedCard = 1
+		pickedPattern = 1
+		totalDamage = 0
 	end,
 	update = function()
 		if btnp(0) then
@@ -94,6 +100,32 @@ scenes.game = {
 		if btnp(5) then
 			removeCard(pickedCard)
 		end
+
+		menuitem(
+			1, "play hand",
+			function()
+				local patternCheck = { {}, {}, {}, {}, {}, {} }
+				for i = 1, #deck do
+					local card = deck[i]
+					if card.pattern > 0 then
+						add(patternCheck[card.pattern], "1")
+					end
+				end
+				for i = 1, #patternCheck do
+					local count = patternCheck[i]
+					if i <= 4 and #count == 3 then
+						totalDamage += patterns[i][3]
+						health += patterns[i][4]
+						health = mid(0, health, 50)
+					end
+					if i > 4 and #count == 5 then
+						totalDamage += patterns[i][3]
+						health += patterns[i][4]
+						health = mid(0, health, 50)
+					end
+				end
+			end
+		)
 	end,
 	draw = function()
 		map(0, 0)
