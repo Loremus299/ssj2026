@@ -243,23 +243,27 @@ scenes.battle = {
 				stage = 1
 				cls(2)
 				emeryHealth -= attackGiven
+				emeryHealth = mid(0, emeryHealth, 50)
 				print("you attacked emery -" .. attackGiven, 12, 72, 7)
 				attackGiven = 0
 			elseif stage == 1 then
 				stage = 2
 				cls(2)
 				health -= rollDamage
+				health = mid(0, health, 50)
 				print("emery attacked you -" .. rollDamage, 12, 72, 1)
 			elseif stage == 2 then
 				stage = 3
 				cls(2)
 				health += personalHeal
+				health = mid(0, health, 50)
 				print("you recovered health +" .. personalHeal, 12, 72, 1)
 				personalHeal = 0
 			elseif stage == 3 then
 				stage = 4
 				cls(2)
 				emeryHealth += 10 - rollDamage
+				emeryHealth = mid(0, emeryHealth, 50)
 				print("emery recovered health +" .. 10 - rollDamage, 12, 72, 1)
 			elseif stage == 4 then
 				scene = scenes.game
