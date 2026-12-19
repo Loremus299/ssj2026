@@ -211,7 +211,7 @@ cursor = 1
 counter = 1
 fight = false
 stage = 0
-rollDamage = flr(rnd(10) + 1)
+rollDamage = 0
 
 scenes.battle = {
 	init = function()
@@ -219,6 +219,11 @@ scenes.battle = {
 		counter = 1
 		fight = false
 		stage = 0
+		rollDamage = 4 + flr(rnd(8) + 1)
+		if emeryHealth < 20 then
+			rollDamage = flr(rnd(12) + 1)
+		end
+
 		cls(5)
 	end,
 	update = function()
@@ -246,7 +251,7 @@ scenes.battle = {
 				emeryHealth = mid(0, emeryHealth, 50)
 				print("you attacked emery -" .. attackGiven, 12, 72, 7)
 				if emeryHealth == 0 then
-					scenes = scenes.won
+					scene = scenes.won
 					scene.init()
 				end
 				attackGiven = 0
@@ -270,9 +275,9 @@ scenes.battle = {
 			elseif stage == 3 then
 				stage = 4
 				cls(5)
-				emeryHealth += 10 - rollDamage
+				emeryHealth += 12 - rollDamage
 				emeryHealth = mid(0, emeryHealth, 50)
-				print("emery recovered health +" .. 10 - rollDamage, 12, 72, 1)
+				print("emery recovered health +" .. 12 - rollDamage, 12, 72, 1)
 			elseif stage == 4 then
 				scene = scenes.game
 				scene.init()
@@ -283,19 +288,19 @@ scenes.battle = {
 		if emeryHealth == 0 then
 			spr(76, 7 * 8, 4 * 8, 2, 2)
 		end
-		if emeryHealth > 10 then
+		if emeryHealth > 0 then
 			spr(74, 7 * 8, 4 * 8, 2, 2)
 		end
-		if emeryHealth > 20 then
+		if emeryHealth > 10 then
 			spr(72, 7 * 8, 4 * 8, 2, 2)
 		end
-		if emeryHealth > 30 then
+		if emeryHealth > 20 then
 			spr(70, 7 * 8, 4 * 8, 2, 2)
 		end
-		if emeryHealth > 40 then
+		if emeryHealth > 30 then
 			spr(68, 7 * 8, 4 * 8, 2, 2)
 		end
-		if emeryHealth == 50 then
+		if emeryHealth > 40 then
 			spr(66, 7 * 8, 4 * 8, 2, 2)
 		end
 
