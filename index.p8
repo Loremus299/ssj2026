@@ -259,8 +259,8 @@ scenes.battle = {
 			elseif stage == 3 then
 				stage = 4
 				cls(2)
-				emeryHealth += 14 - rollDamage
-				print("emery recovered health +" .. 14 - rollDamage, 12, 72, 1)
+				emeryHealth += 10 - rollDamage
+				print("emery recovered health +" .. 10 - rollDamage, 12, 72, 1)
 			elseif stage == 4 then
 				scene = scenes.game
 				scene.init()
