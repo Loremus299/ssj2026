@@ -211,7 +211,7 @@ cursor = 1
 counter = 1
 fight = false
 stage = 0
-rollDamage = flr(rnd(15) + 1)
+rollDamage = flr(rnd(10) + 1)
 
 scenes.battle = {
 	init = function()
