@@ -195,7 +195,9 @@ scenes.death = {
 	init = function() end,
 	update = function() end,
 	draw = function()
-		cls(0)
+		cls(5)
+		spr(78, 7 * 8, 4 * 8, 2, 2)
+		print("you died", 12, 72, 7)
 	end
 }
 
@@ -203,7 +205,9 @@ scenes.won = {
 	init = function() end,
 	update = function() end,
 	draw = function()
-		cls(1)
+		cls(5)
+		spr(76, 7 * 8, 4 * 8, 2, 2)
+		print("you won", 12, 72, 7)
 	end
 }
 
@@ -220,8 +224,8 @@ scenes.battle = {
 		fight = false
 		stage = 0
 		rollDamage = 4 + flr(rnd(8) + 1)
-		if emeryHealth < 20 then
-			rollDamage = flr(rnd(12) + 1)
+		if emeryHealth < 10 then
+			rollDamage = flr(rnd(8) + 1)
 		end
 
 		cls(5)
@@ -285,9 +289,6 @@ scenes.battle = {
 		end
 	end,
 	draw = function()
-		if emeryHealth == 0 then
-			spr(76, 7 * 8, 4 * 8, 2, 2)
-		end
 		if emeryHealth > 0 then
 			spr(74, 7 * 8, 4 * 8, 2, 2)
 		end
